@@ -30,7 +30,7 @@ Gem::Specification.new do |spec|
   spec.rdoc_options = ["--main", "README.md"]
   spec.extra_rdoc_files = ["Changelog.md", "README.md"]
 
-  spec.add_dependency "commonmarker", "~> 2.0"
+  spec.add_dependency "commonmarker", ">= 2", "< 4"
   spec.add_dependency "gir_ffi", "~> 0.19.0"
   spec.add_dependency "gir_ffi-gtk", "~> 0.19.0"
 end
