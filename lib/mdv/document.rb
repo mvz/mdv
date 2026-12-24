@@ -16,12 +16,11 @@ module MDV
     def html
       content = File.read(fullpath)
       Commonmarker.to_html(content,
-        options: {render: {hardbreaks: false},
+        options: {render: {github_pre_lang: true},
                   extension: {tagfilter: true,
                               autolink: true,
                               table: true,
-                              strikethrough: true,
-                              header_ids: nil}},
+                              strikethrough: true}},
         plugins: {})
     end
 
