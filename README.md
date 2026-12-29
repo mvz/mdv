@@ -8,8 +8,9 @@ Simple Markdown Viewer for GNOME 3.
 mdv README.md
 ```
 
-Press Ctrl-R to reload, Ctrl-Q to quit, Ctrl-C to copy selected text. Clicked
-links open in default browser.
+Press Ctrl-R to reload, Ctrl-Q to quit, Ctrl-C to copy selected text.
+Links to headings in the current document scroll to the heading. Other links
+open in the default application.
 
 ## Install
 

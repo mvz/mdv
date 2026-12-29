@@ -38,13 +38,23 @@ module MDV
       case decision_type
       when :navigation_action
         action = decision.navigation_action
-        if action.is_user_gesture
-          Gtk.show_uri_on_window(@win, action.request.uri, 0)
-          true
-        end
+        handle_link(decision, action.request.uri) if action.is_user_gesture
       when :new_window_action
         true
       end
+    end
+
+    def handle_link(decision, uri)
+      anchor = @document.anchor_uri(uri)
+      return false if anchor == uri
+
+      decision.ignore
+      if anchor
+        web_view.load_uri(anchor)
+      else
+        Gtk.show_uri_on_window(@win, uri, 0)
+      end
+      true
     end
 
     def setup_gui
