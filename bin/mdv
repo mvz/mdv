@@ -14,6 +14,11 @@ def make_window(app)
 end
 
 myapp.signal_connect "startup" do |app|
+  GLib.unix_signal_add(GLib::PRIORITY_DEFAULT, Signal.list.fetch("INT")) do
+    app.quit
+    GLib::SOURCE_REMOVE
+  end
+
   WebKit2::WebContext.get_default.set_cache_model :document_viewer
 
   action = Gio::SimpleAction.new("quit", nil)
